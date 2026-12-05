@@ -1,0 +1,153 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void destination(string, double&, double&, double&);
+double activityRate(string);
+void calculateBill(int, int, double, double, double, double, double);
+
+int main()
+{
+    string destinationName, activity;
+    int travellers, days;
+    double budget;
+    double transportRate, roomRate, foodRate;
+    double activityCost;
+
+    cout << "Enter destination (Murree, Hunza, Swat, Naran): ";
+    cin >> destinationName;
+
+    cout << "Enter number of travellers: ";
+    cin >> travellers;
+
+    cout << "Enter number of days: ";
+    cin >> days;
+
+    cout << "Enter your budget: ";
+    cin >> budget;
+
+    cout << "Enter activity (Sightseeing, Hiking): ";
+    cin >> activity;
+
+    if (travellers > 10 || days >= 30)
+    {
+        cout << "Invalid input!" << endl;
+        return 0;
+    }
+
+    if (budget < 0)
+    {
+        cout << "Invalid input!" << endl;
+        return 0;
+    }
+
+    destination(destinationName, transportRate, roomRate, foodRate);
+
+    if (transportRate == 0)
+    {
+        return 0;
+    }
+
+    activityCost = activityRate(activity);
+
+    if (activityCost == 0)
+    {
+        return 0;
+    }
+
+    calculateBill(travellers, days, budget,
+                  transportRate, roomRate,
+                  foodRate, activityCost);
+
+    return 0;
+}
+
+void destination(string place, double &transportRate,
+                 double &roomRate, double &foodRate)
+{
+    if (place == "Murree")
+    {
+        transportRate = 4500;
+        roomRate = 9000;
+        foodRate = 3000;
+    }
+    else if (place == "Hunza")
+    {
+        transportRate = 15000;
+        roomRate = 12000;
+        foodRate = 3000;
+    }
+    else if (place == "Swat")
+    {
+        transportRate = 6000;
+        roomRate = 8000;
+        foodRate = 2000;
+    }
+    else if (place == "Naran")
+    {
+        transportRate = 8000;
+        roomRate = 10000;
+        foodRate = 2000;
+    }
+    else
+    {
+        cout << "Invalid destination!" << endl;
+        transportRate = 0;
+        roomRate = 0;
+        foodRate = 0;
+    }
+}
+
+double activityRate(string activity)
+{
+    if (activity == "Sightseeing")
+    {
+        return 600;
+    }
+    else if (activity == "Hiking")
+    {
+        return 1200;
+    }
+    else
+    {
+        cout << "Invalid activity!" << endl;
+        return 0;
+    }
+}
+
+void calculateBill(int travellers, int days,
+                   double budget, double transportRate,
+                   double roomRate, double foodRate,
+                   double activityCost)
+{
+    int rooms = (travellers + 1) / 2;
+
+    double transportCost = transportRate * travellers;
+
+    double accommodationCost = roomRate * rooms * days;
+
+    double foodCost = foodRate * travellers * days;
+
+    double totalCost = transportCost + accommodationCost
+                       + foodCost + activityCost * travellers;
+
+    cout << "\n----- TRAVEL BILL -----" << endl;
+
+    cout << "Number of rooms: " << rooms << endl;
+    cout << "Transport Cost: " << transportCost << endl;
+    cout << "Accommodation Cost: " << accommodationCost << endl;
+    cout << "Food Cost: " << foodCost << endl;
+    cout << "Activity Cost: " << activityCost * travellers << endl;
+
+    cout << "Total Cost: " << totalCost << endl;
+    cout << "Your Budget: " << budget << endl;
+
+    if (totalCost <= budget)
+    {
+        cout << "Your trip is within budget!" << endl;
+    }
+    else
+    {
+        cout << "Your trip is not within budget!" << endl;
+    }
+}
